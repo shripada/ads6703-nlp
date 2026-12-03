@@ -42,6 +42,7 @@ ADS6703/
 ├── w05/                   Workshop 5: Which item matches best?
 ├── w06/                   Workshop 6: Which words mean the same?
 ├── w07/                   Workshop 7: What should we recommend next?
+├── w08/                   Workshop 8: Can a computer read a whole sentence?
 ├── lab-test/              Lab test: text pre-processing for analysis
 
 ├── project-starter/       the mini project starter app: copy it out to your team's own repo
