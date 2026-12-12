@@ -11,3 +11,5 @@ gensim>=4.3.3
 torch>=2.3
 transformers>=4.44
 sentencepiece>=0.2
+tiktoken>=0.8
+groq>=0.13
