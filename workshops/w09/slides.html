@@ -35,7 +35,6 @@
   <li>T5, and which model for which job</li>
   <li><strong>Break</strong></li>
   <li>Labs: GPT and T5 on the laptop, then an LLM through Groq</li>
-  <li>The mini project</li>
   <li>Recap</li>
 </ul>
 
@@ -1319,7 +1318,7 @@ ChatGPT is not published, but they are understood to be decoders.</p>
 </table>
 <aside class="notes">
 <p>Many companies use both: an LLM to label a few thousand examples, then a fine-tuned BERT to label millions
-quickly and cheaply. This is the plan for the mini project. BERT speed: DistilBERT on a laptop CPU handles a short
+quickly and cheaply. BERT speed: DistilBERT on a laptop CPU handles a short
 review in a few hundredths of a second; an API request also has to travel over the internet and wait its turn.</p>
 <!-- ============================================================ SECTION 5 · AN LLM THROUGH AN API -->
 </aside>
@@ -1567,7 +1566,7 @@ customers give 1 star for slow delivery while praising the product.</p>
 </ul>
 <aside class="notes">
 <p>In India, the Digital Personal Data Protection Act, 2023, governs how companies handle customers' personal
-data; sending it to an outside service needs care. For the mini project, use only public or made-up text.</p>
+data; sending it to an outside service needs care.</p>
 </aside>
 </section>
 
@@ -1590,77 +1589,7 @@ data; sending it to an outside service needs care. For the mini project, use onl
 <li>JSON labels for 50 reviews, checked against the stars</li>
 <li>Add up the tokens and the cost of the whole run</li>
 </ol>
-<!-- ============================================================ SECTION 6 · THE MINI PROJECT, AND RECAP -->
-</section>
-
-<section>
-<h2>The mini project</h2>
-<p>Everything from these two weeks now goes into one app, built by your team.</p>
-<ul>
-<li class="fragment"><strong>One week</strong> to build a web app for a business problem; you present it next week</li>
-<li class="fragment">It must use a <strong>BERT model you fine-tune</strong> and <strong>one feature that uses an LLM</strong> through Groq</li>
-<li class="fragment">Teams of 3 (one team of 4), six topics, one per team; teams and topics are assigned at random</li>
-</ul>
-<p class="fragment">The full brief, the topics and the starter code are on the course site, under <strong>Mini project</strong>.</p>
-<aside class="notes">
-<p>Marks: 10, all from the presentation (demo 3, BERT 2, way of working 2, LLM 1.5, individual questions 1.5).
-Share the team and topic list here.</p>
-</aside>
-</section>
-
-<section>
-<h2>How you build it</h2>
-<p>You direct the work; a <strong>coding agent</strong> (an AI tool such as Claude Code) writes most of the code.</p>
-<ul>
-<li class="fragment">Follow the five required steps in the brief; each step leaves a file in your repository</li>
-<li class="fragment">Build a test set by hand: 150 to 200 examples whose labels you have checked</li>
-<li class="fragment">Compare BERT and the LLM on that test set, and show the result in your presentation</li>
-</ul>
-<aside class="notes">
-<p>The five steps in the brief use the grilling, domain-modeling, PRD-and-issues, tdd and code-review skills. The
-comparison counts towards the BERT marks.</p>
-</aside>
-</section>
-
-<section>
-<h2>Your app uses both models</h2>
-<p>Each model does the job it is best at. The <strong>front end</strong> is the web page the user sees; the <strong>back end</strong> is your
-program on a server, which does the work.</p>
-<table>
-<thead>
-<tr>
-<th>Step</th>
-<th>What happens</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>A user types or pastes text into the web page</td>
-</tr>
-<tr class="fragment">
-<td>2</td>
-<td>The back end sends it to the fine-tuned <strong>BERT</strong> model: a label, or the details it finds; fast and cheap</td>
-</tr>
-<tr class="fragment">
-<td>3</td>
-<td>It sends the text and the label to the <strong>LLM</strong> through Groq: a reply, a summary or an explanation</td>
-</tr>
-<tr class="fragment">
-<td>4</td>
-<td>It saves the text, the label and the LLM's answer in the database</td>
-</tr>
-<tr class="fragment">
-<td>5</td>
-<td>The page shows the label and the LLM's answer</td>
-</tr>
-</tbody>
-</table>
-<aside class="notes">
-<p>Stack from the brief: React (Vite) front end, FastAPI back end, Neon Postgres, all on Vercel; BERT runs as a
-quantised ONNX file inside the back end. Example from topic 6: BERT labels a message as a KYC scam; the LLM explains
-the red flags and what to do. The Groq key lives in Vercel's environment variables, never in the browser.</p>
-</aside>
+<!-- ============================================================ SECTION 6 · RECAP -->
 </section>
 
 <section>
@@ -1748,12 +1677,8 @@ the red flags and what to do. The Groq key lives in Vercel's environment variabl
 </section>
 
 <section>
-<h2>Next: W10</h2>
-<p class="big">Your projects</p>
-<ul>
-<li>Each team presents and demonstrates its app</li>
-<li>A review of the whole course, for the end-term exam</li>
-</ul>
+<h2>Next week</h2>
+<p class="big">Project demos</p>
 </section>
 
 </div></div>
