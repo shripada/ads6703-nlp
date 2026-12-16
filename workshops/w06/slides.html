@@ -778,6 +778,22 @@
     },
     plugins: [RevealMath.KaTeX, RevealNotes]
   });
+
+  // Keep a full slide on screen: close up the gaps first, then shrink the type a little.
+  const FIT_STEPS = [[24, 100], [18, 100], [12, 100], [12, 96], [12, 92], [10, 88], [10, 84], [10, 80]];
+  function fitSlide(slide) {
+    if (!slide) return;
+    const blocks = [...slide.children].filter(
+      (el) => el.tagName !== "ASIDE" && getComputedStyle(el).position !== "absolute");
+    for (const [gap, size] of FIT_STEPS) {
+      slide.style.setProperty("--gap", gap + "px");
+      slide.style.fontSize = size === 100 ? "" : size + "%";
+      if (Math.max(0, ...blocks.map((el) => el.offsetTop + el.offsetHeight)) <= 705) break;
+    }
+  }
+  Reveal.on("ready", (event) => fitSlide(event.currentSlide));
+  Reveal.on("slidechanged", (event) => fitSlide(event.currentSlide));
+  document.addEventListener("toggle", () => fitSlide(Reveal.getCurrentSlide()), true);
 </script>
 </body>
 </html>

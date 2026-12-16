@@ -25,6 +25,14 @@ html, body, .reveal-viewport { background: #fff; }
 .reveal h1 { font-size: 2.1em; font-weight: 800; }
 .reveal h2 { font-size: 1.45em; font-weight: 750; }
 .reveal h3 { font-size: 1.05em; font-weight: 700; color: var(--accent); }
+/* space between the blocks of a slide (reveal's reset.css sets every margin to 0).
+   slides.html lowers --gap, then the type size, on slides too full to fit. */
+.reveal .slides section { --gap: 24px; }
+.reveal .slides section > * + * { margin-top: var(--gap); }
+.reveal .slides section > h2 + * { margin-top: calc(var(--gap) * 1.33); }
+.reveal .slides section > details.peek { margin-top: 0; }
+/* do not animate margins or type size, or the fit step in slides.html measures half-way */
+.reveal .slides section .fragment { transition-property: opacity, visibility, color, background-color; }
 .reveal p, .reveal li { line-height: 1.35; }
 .reveal ul, .reveal ol { margin-left: 1.1em; }
 .reveal li { margin: 0.25em 0; }
